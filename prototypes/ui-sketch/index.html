@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Activiscope · UI sketch</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Activiscope <small>UI sketch · a 2 → 8 → 8 → 2 network trained on two moons</small></h1>
+    <nav id="breadcrumb"></nav>
+  </header>
+
+  <section id="strip" class="strip" title="The model, zoomed all the way out. Click a block to step to it."></section>
+
+  <section class="controls">
+    <button id="first" title="Before the forward pass">⏮</button>
+    <button id="prev" title="Step back (←)">◀</button>
+    <button id="play" title="Replay the forward pass">▶ play</button>
+    <button id="next" title="Step forward (→)">▶</button>
+    <button id="last" title="End of the forward pass">⏭</button>
+    <span id="step-label"></span>
+    <span class="spacer"></span>
+    <span class="muted">edges show</span>
+    <button data-mode="weights">weights</button>
+    <button data-mode="signal">signal (weight × value)</button>
+  </section>
+
+  <main>
+    <section class="panel">
+      <h2>Input</h2>
+      <canvas id="plane" width="560" height="390"></canvas>
+      <p class="note">Each dot is a training point: <span style="color:#b388ff">upper moon</span> or
+        <span style="color:#7ee787">lower moon</span>. The shading is the class the network predicts there.
+        Click or drag to choose the input.</p>
+      <p id="input-label" class="mono"></p>
+    </section>
+
+    <section class="panel">
+      <h2>Network</h2>
+      <svg id="network"></svg>
+      <p class="note">Circles are neurons, colored by their value (warm positive, cool negative; dashed = not computed yet).
+        Lines are weights: warm positive, cool negative, thicker = larger.</p>
+    </section>
+
+    <section id="inspector" class="panel inspector"></section>
+  </main>
+
+  <section id="paths" class="panel paths"></section>
+
+  <script src="model-data.js"></script>
+  <script src="js/colors.js"></script>
+  <script src="js/network.js"></script>
+  <script src="js/input-plane.js"></script>
+  <script src="js/architecture-strip.js"></script>
+  <script src="js/network-view.js"></script>
+  <script src="js/inspector.js"></script>
+  <script src="js/paths-panel.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

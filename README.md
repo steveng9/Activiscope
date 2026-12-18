@@ -42,6 +42,10 @@ recording["1"].output  # the 8 hidden activations, as a NumPy array
 python examples/two_moons.py
 ```
 
+## UI sketch
+
+`prototypes/ui-sketch/index.html` is a clickable prototype of the planned browser view, built on the two-moons network. Open it in a browser; nothing needs to run. See its [README](prototypes/ui-sketch/README.md).
+
 ## How it works
 
 `activiscope.record` looks at the model's class to work out which framework built it, then hands the model to that framework's adapter. The PyTorch adapter attaches a forward hook (a callback PyTorch runs after a module's `forward` returns) to every leaf module, meaning every module with no submodules, such as `nn.Linear` or `nn.ReLU`. It then runs the forward pass and removes the hooks. Each hook copies its module's output into a NumPy array.
